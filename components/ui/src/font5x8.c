@@ -1,5 +1,5 @@
 /*
- * font5x8.c - 5x8 ASCII glyph table for the Aegis canvas.
+ * font5x8.c - 5x8 ASCII glyph table for the Dolos canvas.
  *
  * This table is the "Font8" face from STMicroelectronics' STM32 evaluation LCD
  * driver (also shipped in Waveshare's ESP32-S3-GEEK demo). Each glyph is 8 rows
@@ -11,7 +11,7 @@
  */
 #include "font5x8.h"
 
-const uint8_t aegis_font5x8[FONT5X8_COUNT * FONT5X8_H] = {
+const uint8_t dolos_font5x8[FONT5X8_COUNT * FONT5X8_H] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,        /* 0x20 SP */
     0x20, 0x20, 0x20, 0x20, 0x00, 0x20, 0x00, 0x00,        /* 0x21 ! */
     0x50, 0x50, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,        /* 0x22 " */

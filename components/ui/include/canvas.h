@@ -7,8 +7,8 @@
  * buffer is dropped AND counted in cv->oob, so a unit test can assert the layout
  * never spills off the 240x135 panel (the same overflow guard Sibyl uses).
  */
-#ifndef AEGIS_CANVAS_H
-#define AEGIS_CANVAS_H
+#ifndef DOLOS_CANVAS_H
+#define DOLOS_CANVAS_H
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -67,4 +67,4 @@ void cv_text_center(canvas_t *cv, int cx, int y, const char *s, uint16_t fg, int
 #ifdef __cplusplus
 }
 #endif
-#endif /* AEGIS_CANVAS_H */
+#endif /* DOLOS_CANVAS_H */

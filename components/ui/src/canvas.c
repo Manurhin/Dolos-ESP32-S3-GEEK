@@ -103,7 +103,7 @@ int cv_char(canvas_t *cv, int x, int y, char c, uint16_t fg, int32_t bg, int sca
     if (scale < 1) scale = 1;
     uint8_t uc = (uint8_t)c;
     if (uc < FONT5X8_FIRST || uc > FONT5X8_LAST) uc = '?';
-    const uint8_t *g = &aegis_font5x8[(uc - FONT5X8_FIRST) * FONT5X8_H];
+    const uint8_t *g = &dolos_font5x8[(uc - FONT5X8_FIRST) * FONT5X8_H];
     for (int row = 0; row < FONT5X8_H; row++) {
         uint8_t bits = g[row];
         for (int col = 0; col < FONT5X8_W; col++) {
@@ -148,7 +148,7 @@ static int cv_char_big(canvas_t *cv, int x, int y, char c, uint16_t fg, int32_t 
     uint8_t uc = (uint8_t)c;
     if (uc >= 'a' && uc <= 'z') uc = (uint8_t)(uc - 'a' + 'A');   /* face is caps */
     if (uc < FONT7X12_FIRST || uc > FONT7X12_LAST) uc = ' ';
-    const uint8_t *g = &aegis_font7x12[(uc - FONT7X12_FIRST) * FONT7X12_H];
+    const uint8_t *g = &dolos_font7x12[(uc - FONT7X12_FIRST) * FONT7X12_H];
     for (int row = 0; row < FONT7X12_H; row++) {
         uint8_t bits = g[row];
         for (int col = 0; col < FONT7X12_W; col++) {
