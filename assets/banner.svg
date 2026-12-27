@@ -1,56 +1,203 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Dolos - USB-HID payload runner">
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="300"
+     viewBox="0 0 1200 300"
+     role="img"
+     aria-label="Dolos by Manurhin - USB-HID Payload Runner">
+
   <defs>
+    <!-- Background -->
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1a0e16"/>
-      <stop offset="55" stop-color="#120810"/>
-      <stop offset="1" stop-color="#0a0810"/>
+      <stop offset="0" stop-color="#171326"/>
+      <stop offset="55%" stop-color="#0D0A18"/>
+      <stop offset="100%" stop-color="#090812"/>
     </linearGradient>
-    <linearGradient id="kb" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ff5c72"/>
-      <stop offset="1" stop-color="#b52640"/>
+
+    <!-- Violet gradient -->
+    <linearGradient id="violet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C4A0FF"/>
+      <stop offset="50%" stop-color="#9B5CFF"/>
+      <stop offset="100%" stop-color="#6024C9"/>
     </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="40%" r="60%">
-      <stop offset="0" stop-color="#e6465a" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#e6465a" stop-opacity="0"/>
+
+    <!-- Glow -->
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#9B5CFF" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#9B5CFF" stop-opacity="0"/>
     </radialGradient>
+
+    <!-- Typography -->
     <style>
-      .wm{font-family:'DejaVu Sans Mono','SF Mono',ui-monospace,Menlo,Consolas,monospace;font-weight:700}
-      .tg{font-family:'DejaVu Sans Mono',ui-monospace,Menlo,Consolas,monospace;font-weight:400}
+      .wm {
+        font-family: 'DejaVu Sans Mono', monospace;
+        font-weight: 700;
+      }
+      .tg {
+        font-family: 'DejaVu Sans Mono', monospace;
+        font-weight: 400;
+      }
     </style>
+
+    <!-- Neon filter -->
+    <filter id="neon" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
 
+  <!-- BACKGROUND -->
   <rect width="1200" height="300" fill="url(#bg)"/>
   <rect width="1200" height="300" fill="url(#glow)"/>
-  <!-- scanline texture -->
-  <g stroke="#e6465a" stroke-opacity="0.05" stroke-width="1">
-    <line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/>
-    <line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/>
-  </g>
-  <rect x="0" y="0" width="1200" height="4" fill="#e6465a"/>
-  <rect x="0" y="296" width="1200" height="4" fill="#e6465a" fill-opacity="0.5"/>
 
-  <!-- keyboard emblem -->
-  <g transform="translate(120,150)">
-    <circle r="86" fill="#160810" stroke="#3a2130" stroke-width="2"/>
-    <rect x="-58" y="-30" width="116" height="66" rx="12" fill="url(#kb)"/>
-    <g fill="#160810">
-      <circle cx="-36" cy="-8" r="5.5"/><circle cx="-12" cy="-8" r="5.5"/>
-      <circle cx="12" cy="-8" r="5.5"/><circle cx="36" cy="-8" r="5.5"/>
+  <!-- SCANLINES -->
+  <g stroke="#9B5CFF" stroke-opacity=".055" stroke-width="1">
+    <path d="M0 30 H1200 M0 60 H1200 M0 90 H1200
+             M0 120 H1200 M0 150 H1200 M0 180 H1200
+             M0 210 H1200 M0 240 H1200 M0 270 H1200"/>
+  </g>
+
+  <!-- TOP AND BOTTOM BORDERS -->
+  <path d="M0 4 H1200" stroke="#9B5CFF" stroke-width="3"/>
+  <path d="M0 296 H1200" stroke="#9B5CFF" stroke-opacity=".5" stroke-width="2"/>
+
+  <!-- CIRCUIT LINES -->
+  <g fill="none" stroke="#7028D9" stroke-width="2">
+
+    <path d="M0 52 H280 L330 4 H510"/>
+    <path d="M0 104 H310 L350 64 H510"/>
+    <path d="M690 4 H850 L900 54 H1200"/>
+    <path d="M780 105 H1000 L1050 55 H1200"/>
+
+    <path d="M0 246 H280 L330 296 H520"/>
+    <path d="M0 270 H160 L190 240 H340"/>
+    <path d="M680 296 H900 L950 246 H1200"/>
+    <path d="M930 240 H1080 L1110 270 H1200"/>
+  </g>
+
+  <!-- BRIGHT CIRCUIT ACCENTS -->
+  <g fill="none" stroke="#9B5CFF" stroke-width="3"
+     filter="url(#neon)">
+    <path d="M0 52 H200"/>
+    <path d="M350 64 H510"/>
+    <path d="M900 54 H1060"/>
+    <path d="M0 246 H160"/>
+    <path d="M190 240 H340"/>
+    <path d="M950 246 H1100"/>
+  </g>
+
+  <!-- DECORATIVE STRIPES -->
+  <g fill="#9B5CFF" opacity=".8">
+    <path d="M0 58 L18 58 L0 82 Z"/>
+    <path d="M28 58 L46 58 L12 94 L0 94 Z"/>
+    <path d="M58 58 L76 58 L42 94 L24 94 Z"/>
+    <path d="M88 58 L106 58 L72 94 L54 94 Z"/>
+
+    <path d="M1200 216 L1180 216 L1200 192 Z"/>
+    <path d="M1170 216 L1152 216 L1186 180 L1200 180 Z"/>
+    <path d="M1140 216 L1122 216 L1156 180 L1174 180 Z"/>
+  </g>
+
+  <!-- KEYBOARD EMBLEM -->
+  <g transform="translate(155 150)">
+
+    <!-- Outer glow -->
+    <circle r="105" fill="url(#glow)"/>
+
+    <!-- Outer rings -->
+    <circle r="83" fill="#0B0912"
+            stroke="#482080" stroke-width="2"/>
+
+    <circle r="78" fill="none"
+            stroke="#9B5CFF" stroke-width="3"
+            filter="url(#neon)"/>
+
+    <circle r="91" fill="none"
+            stroke="#7028D9" stroke-width="1"
+            stroke-dasharray="5 8" opacity=".65"/>
+
+    <!-- Keyboard -->
+    <rect x="-56" y="-30" width="112" height="66"
+          rx="12" fill="url(#violet)"
+          filter="url(#neon)"/>
+
+    <!-- Keys -->
+    <g fill="#100B19">
+      <circle cx="-35" cy="-8" r="5.5"/>
+      <circle cx="-12" cy="-8" r="5.5"/>
+      <circle cx="12" cy="-8" r="5.5"/>
+      <circle cx="35" cy="-8" r="5.5"/>
       <rect x="-30" y="12" width="60" height="10" rx="5"/>
     </g>
   </g>
 
-  <!-- wordmark -->
-  <text class="wm" x="250" y="150" font-size="96" fill="#efe6ee" letter-spacing="10">DOLOS</text>
-  <text class="tg" x="256" y="196" font-size="23" fill="#a98fa4" letter-spacing="7">USB-HID PAYLOAD RUNNER · ESP32-S3-GEEK</text>
+  <!-- WORDMARK -->
+  <text class="wm"
+        x="285" y="145"
+        font-size="96"
+        fill="#EFE6FF"
+        letter-spacing="10">
+    DOLOS
+  </text>
 
-  <!-- status chips -->
-  <g transform="translate(258,224)">
-    <rect x="0" y="0" width="196" height="30" rx="15" fill="#240c16" stroke="#4a2131"/>
-    <circle cx="20" cy="15" r="5" fill="#e6465a"/>
-    <text class="tg" x="34" y="20" font-size="14" fill="#ff8a98" letter-spacing="1">BOOTS SAFE · GATED</text>
-    <rect x="212" y="0" width="230" height="30" rx="15" fill="#111a10" stroke="#274a21"/>
-    <circle cx="232" cy="15" r="5" fill="#3cc882"/>
-    <text class="tg" x="246" y="20" font-size="14" fill="#8fe0b0" letter-spacing="1">AUTHORIZED TESTING ONLY</text>
+  <!-- SUBTITLE -->
+  <text class="tg"
+        x="291" y="192"
+        font-size="21"
+        fill="#B9A5D9"
+        letter-spacing="5">
+    USB-HID PAYLOAD RUNNER · ESP32-S3-GEEK
+  </text>
+
+  <!-- STATUS CHIPS -->
+  <g transform="translate(291 220)">
+
+    <!-- SAFE -->
+    <rect x="0" y="0" width="196" height="32"
+          rx="16" fill="#171026"
+          stroke="#9B5CFF" stroke-width="1.5"/>
+
+    <circle cx="19" cy="16" r="5"
+            fill="#9B5CFF" filter="url(#neon)"/>
+
+    <text class="tg" x="34" y="21"
+          font-size="13"
+          fill="#C4A0FF"
+          letter-spacing="1">
+      BOOTS SAFE · GATED
+    </text>
+
+    <!-- AUTHORIZED -->
+    <rect x="211" y="0" width="244" height="32"
+          rx="16" fill="#101A19"
+          stroke="#35D6B8" stroke-width="1.5"/>
+
+    <circle cx="230" cy="16" r="5"
+            fill="#35D6B8"/>
+
+    <text class="tg" x="245" y="21"
+          font-size="13"
+          fill="#75F0BC"
+          letter-spacing=".5">
+      AUTHORIZED TESTING ONLY
+    </text>
+
+  </g>
+
+  <!-- FOOTER -->
+  <g opacity=".8">
+    <path d="M890 274 H950"
+          stroke="#9B5CFF" stroke-width="2"/>
+
+    <text class="tg"
+          x="1160" y="279"
+          font-size="13"
+          fill="#B18BEB"
+          text-anchor="end"
+          letter-spacing="2">
+      MANURHIN EDITION
+    </text>
   </g>
 </svg>
